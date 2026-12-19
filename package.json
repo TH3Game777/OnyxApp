@@ -1,0 +1,15 @@
+{
+  "name": "onyxapp",
+  "private": true,
+  "type": "commonjs",
+  "engines": {
+    "node": ">=22.13.0"
+  },
+  "scripts": {
+    "ensayo": "node App/serve.js --ensayo",
+    "test": "node Pruebas/recuperacion.cjs && node Pruebas/offline.cjs chromium && node Pruebas/offline.cjs webkit"
+  },
+  "devDependencies": {
+    "playwright": "1.62.1"
+  }
+}

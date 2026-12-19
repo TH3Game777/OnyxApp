@@ -1,0 +1,22 @@
+{
+  "records": [
+    {
+      "id": "onix-profile",
+      "type": "profile",
+      "updatedAt": 1,
+      "data": {
+        "name": "Prueba"
+      }
+    },
+    {
+      "id": "salida",
+      "type": "walks",
+      "updatedAt": 2,
+      "data": {
+        "date": "2026-11-11",
+        "time": "09:00",
+        "title": "Paseo ficticio"
+      }
+    }
+  ]
+}

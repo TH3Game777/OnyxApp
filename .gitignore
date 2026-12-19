@@ -1,0 +1,17 @@
+node_modules/
+.env*
+*.sqlite*
+*.log
+*.pfx
+*.key
+*.pem
+*.token
+*.mobileconfig
+Privado/
+attachments/
+backups/
+Datos/
+Configuración/
+*.pdf
+config.json
+push.json

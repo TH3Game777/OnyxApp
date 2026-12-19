@@ -1,0 +1,140 @@
+<!doctype html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="theme-color" content="#070b12">
+<meta name="description" content="OnyxApp: diario privado para el cuidado y las aventuras de tu perro.">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-title" content="OnyxApp">
+<meta name="application-name" content="OnyxApp">
+<meta name="msapplication-TileColor" content="#070b12">
+<meta name="msapplication-TileImage" content="./onyxapp-ms-tile-150.png?v=21">
+<link rel="manifest" href="./manifest.json?v=21">
+<link rel="icon" type="image/png" sizes="48x48" href="./onyxapp-favicon-48.png?v=21">
+<link rel="icon" type="image/png" sizes="32x32" href="./onyxapp-favicon-32.png?v=21">
+<link rel="apple-touch-icon" sizes="180x180" href="./onyxapp-apple-touch-icon.png?v=21">
+<title>Ensayo · OnyxApp</title>
+<link rel="stylesheet" href="./theme.css?v=14">
+<script type="module" src="./js/main.js"></script>
+</head>
+<body>
+<div class="app-shell">
+  <header class="mobile-header">
+    <div class="mobile-header-left"><button class="mobile-menu-button" id="mobileMenuButton" type="button" aria-label="Abrir menú de navegación" aria-expanded="false" aria-controls="mainNav"><span></span><span></span><span></span></button><a class="brand" href="#" data-home><span class="brand-mark"><svg class="paw-svg" viewBox="0 0 64 64" aria-hidden="true"><ellipse cx="17" cy="23" rx="5.5" ry="7.3" transform="rotate(-22 17 23)" fill="currentColor"/><ellipse cx="28" cy="15" rx="5.5" ry="7.3" transform="rotate(-8 28 15)" fill="currentColor"/><ellipse cx="40" cy="15" rx="5.5" ry="7.3" transform="rotate(8 40 15)" fill="currentColor"/><ellipse cx="51" cy="23" rx="5.5" ry="7.3" transform="rotate(22 51 23)" fill="currentColor"/><path d="M17 44c0-8.1 8-16.5 15-16.5S47 35.9 47 44c0 7.2-5.3 11.3-11.8 9.1-2.1-.7-4.3-.7-6.4 0C22.3 55.3 17 51.2 17 44Z" fill="currentColor"/></svg></span><span>ONYX <b>APP</b><small>ENSAYO</small></span></a></div>
+    <div class="mobile-header-right"><button type="button" class="emergency-button" data-emergency aria-label="Primeros auxilios de emergencia">🚨 <span>Emergencia</span></button><span class="sync-pill" id="connectionBadge"><i></i><span>Conectando</span></span></div>
+  </header>
+  <button class="nav-backdrop" id="navBackdrop" type="button" aria-label="Cerrar menú" hidden></button>
+  <aside class="sidebar" aria-label="Navegación principal">
+    <a class="brand desktop-brand" href="#" data-home><span class="brand-mark"><svg class="paw-svg" viewBox="0 0 64 64" aria-hidden="true"><ellipse cx="17" cy="23" rx="5.5" ry="7.3" transform="rotate(-22 17 23)" fill="currentColor"/><ellipse cx="28" cy="15" rx="5.5" ry="7.3" transform="rotate(-8 28 15)" fill="currentColor"/><ellipse cx="40" cy="15" rx="5.5" ry="7.3" transform="rotate(8 40 15)" fill="currentColor"/><ellipse cx="51" cy="23" rx="5.5" ry="7.3" transform="rotate(22 51 23)" fill="currentColor"/><path d="M17 44c0-8.1 8-16.5 15-16.5S47 35.9 47 44c0 7.2-5.3 11.3-11.8 9.1-2.1-.7-4.3-.7-6.4 0C22.3 55.3 17 51.2 17 44Z" fill="currentColor"/></svg></span><span>ONYX <b>APP</b><small>ENSAYO LOCAL</small></span></a>
+    <button type="button" class="emergency-button desktop" data-emergency>🚨 <span>Emergencia · primeros auxilios</span></button>
+    <p class="nav-caption">TU PERRO</p>
+    <nav id="mainNav"></nav>
+    <div class="sidebar-footer"><span class="status-light"></span><span id="sidebarSyncText">Conectando al PC</span></div>
+  </aside>
+  <main class="main">
+    <section id="appView">
+      <section id="vaccineReminderPanel" class="vaccine-reminders" hidden><h2>Recordatorios de vacunas</h2><div id="vaccineReminderList" class="vaccine-reminder-list"></div><div class="vaccine-reminder-actions"><span>El aviso aparece desde una semana antes de la próxima dosis.</span><button id="enableVaccineNotifications" type="button" class="text-button">Activar notificaciones</button></div></section>
+      <section id="dashboardView" class="dashboard">
+        <section class="local-copy" id="localCopy" aria-label="Datos en este dispositivo">
+          <div role="status"><strong id="copyTitle">Abriendo el diario local…</strong><small id="copyDetail">Si el diario no abre, vuelve a abrir la app sin borrar sus datos.</small></div>
+          <button class="text-button" id="syncButton" type="button">↻ Sincronizar</button>
+        </section>
+        <div class="global-search"><label class="visually-hidden" for="globalSearch">Buscar en todo el diario</label><input id="globalSearch" type="search" placeholder="Buscar en todo el diario…" title="Paseos, vacunas, medicinas, primeros auxilios, trucos… (atajo en el PC: tecla /)" autocomplete="off" enterkeyhint="search"><div id="searchResults" class="search-results" hidden></div></div>
+        <section id="emergencyCard" class="emergency-card"></section>
+        <div class="summary-grid" id="summaryGrid"></div>
+        <section class="home-row"><div class="home-block"><p class="eyebrow">REGISTRAR</p><div id="quickActions" class="quick-actions"></div></div>
+          <div class="home-block"><p class="eyebrow">ACTIVIDAD RECIENTE</p><div id="recentActivity" class="recent-list"></div></div></section>
+        <div class="overview-head modules-head"><div><p class="eyebrow">TU PERRO</p><h2>Explora el diario</h2></div></div>
+        <div class="module-grid" id="moduleGrid"></div>
+        <section class="settings-card"><div><p class="eyebrow">INTEGRACIÓN</p><h2>Garmin Connect</h2><p id="garminStatus">Configura la clave personal de Garmin desde este PC para importar actividades compartidas.</p></div><button class="secondary-button" id="garminKeyButton" type="button">Configurar clave</button></section>
+      </section>
+      <section id="moduleView" class="module-view" hidden>
+        <button class="back-button" id="backButton" type="button">← Volver</button>
+        <div class="module-heading"><p class="eyebrow" id="moduleEyebrow">DIARIO</p><h2 id="moduleTitle"></h2><p id="moduleDescription"></p></div>
+        <section id="foodFavoritesPanel" class="favorites-panel" hidden>
+          <div class="panel-heading"><div><p class="eyebrow">ALIMENTOS GUARDADOS</p><h3>Favoritos de tu perro</h3><p>Guarda el concentrado y sus datos una sola vez; después solo indicarás los gramos.</p></div><span class="panel-symbol"><svg class="paw-svg" viewBox="0 0 64 64" aria-hidden="true"><ellipse cx="17" cy="23" rx="5.5" ry="7.3" transform="rotate(-22 17 23)" fill="currentColor"/><ellipse cx="28" cy="15" rx="5.5" ry="7.3" transform="rotate(-8 28 15)" fill="currentColor"/><ellipse cx="40" cy="15" rx="5.5" ry="7.3" transform="rotate(8 40 15)" fill="currentColor"/><ellipse cx="51" cy="23" rx="5.5" ry="7.3" transform="rotate(22 51 23)" fill="currentColor"/><path d="M17 44c0-8.1 8-16.5 15-16.5S47 35.9 47 44c0 7.2-5.3 11.3-11.8 9.1-2.1-.7-4.3-.7-6.4 0C22.3 55.3 17 51.2 17 44Z" fill="currentColor"/></svg></span></div>
+          <form id="favoriteForm" class="favorite-form">
+            <input type="hidden" name="id">
+            <label class="field"><span>Alimento</span><input name="name" required placeholder="Ej. Concentrado adulto pollo"></label>
+            <label class="field"><span>Marca</span><input name="brand" placeholder="Marca del producto"></label>
+            <label class="field"><span>Energía <small>kcal por 100 g, según la etiqueta</small></span><input name="kcal100" type="number" inputmode="decimal" min="0" step="any" placeholder="Ej. 365"></label>
+            <label class="field"><span>Proteína <small>% opcional</small></span><input name="protein" type="number" min="0" step="any"></label>
+            <label class="field"><span>Grasa <small>% opcional</small></span><input name="fat" type="number" min="0" step="any"></label>
+            <label class="field"><span>Fibra <small>% opcional</small></span><input name="fiber" type="number" min="0" step="any"></label>
+            <label class="field"><span>Humedad <small>% opcional</small></span><input name="moisture" type="number" min="0" step="any"></label>
+            <label class="field"><span>Cenizas <small>% opcional</small></span><input name="ash" type="number" min="0" step="any"></label>
+            <label class="field"><span>Calcio <small>% opcional</small></span><input name="calcium" type="number" min="0" step="any"></label>
+            <label class="field"><span>Fósforo <small>% opcional</small></span><input name="phosphorus" type="number" min="0" step="any"></label>
+            <button class="primary-button" type="submit">Guardar alimento favorito</button>
+          </form>
+          <div id="favoriteList" class="favorite-list"></div>
+        </section>
+        <section id="vaccineCarnetPanel" class="manual-panel" hidden><div class="panel-heading"><div><p class="eyebrow">SALUD · VACUNAS</p><h3>Carnet y documentos</h3><p>Fotos y PDF adjuntos al historial de vacunas quedan listados aquí para consultarlos.</p></div><span class="panel-symbol"><svg class="paw-svg" viewBox="0 0 64 64" aria-hidden="true"><ellipse cx="17" cy="23" rx="5.5" ry="7.3" transform="rotate(-22 17 23)" fill="currentColor"/><ellipse cx="28" cy="15" rx="5.5" ry="7.3" transform="rotate(-8 28 15)" fill="currentColor"/><ellipse cx="40" cy="15" rx="5.5" ry="7.3" transform="rotate(8 40 15)" fill="currentColor"/><ellipse cx="51" cy="23" rx="5.5" ry="7.3" transform="rotate(22 51 23)" fill="currentColor"/><path d="M17 44c0-8.1 8-16.5 15-16.5S47 35.9 47 44c0 7.2-5.3 11.3-11.8 9.1-2.1-.7-4.3-.7-6.4 0C22.3 55.3 17 51.2 17 44Z" fill="currentColor"/></svg></span></div><div id="vaccineCarnetUpload" class="vaccine-carnet-upload"><label class="field"><span>Adjuntar carnet, certificado o PDF</span><input id="vaccineCarnetInput" type="file" accept="image/*,application/pdf" multiple></label><p class="hint">Se guarda junto al registro de vacuna al tocar «Guardar en el diario».</p><div id="vaccineCarnetSelected" class="selected-files"></div></div><div id="vaccineCarnetFiles" class="vaccine-doc-list"></div></section>
+        <section id="firstAidManual" class="manual-panel fa-panel" hidden></section>
+        <section id="tricksManualPanel" class="manual-panel tricks-manual tr-panel" hidden></section>
+        <section id="vitalsPanel" class="manual-panel vitals-panel" hidden>
+          <div class="panel-heading"><div><p class="eyebrow">SALUD · EVOLUCIÓN</p><h3>Peso y temperatura</h3><p>Toca o pasa el cursor sobre una gráfica para ver cada valor. Referencia general para un perro adulto en reposo: temperatura 38,0–39,2 °C, frecuencia cardíaca 60–140 lpm y respiratoria 10–30 rpm. Ante valores fuera de rango, consulta al veterinario.</p></div></div>
+          <div class="chip-row" id="vitalsPeriod" role="group" aria-label="Periodo"></div>
+          <div class="vitals-charts"><div><h4>Peso (kg)</h4><p class="hint" id="weightSummary"></p><div id="weightChart"></div></div><div><h4>Temperatura (°C)</h4><div id="temperatureChart"></div></div></div>
+        </section>
+        <section id="insightsPanel" class="manual-panel ins-panel" hidden></section>
+        <div class="module-layout">
+          <section class="form-card"><div class="form-card-heading"><div><p class="eyebrow">NUEVA ENTRADA</p><h3 id="formTitle">Registrar</h3></div><span class="form-icon" id="formIcon"></span></div>
+            <form id="recordForm"><input id="garminNormalizedLink" type="hidden"><div id="garminImportWrap" class="garmin-import" hidden><label class="field"><span>Mensaje compartido de Garmin</span><textarea id="garminLinkInput" rows="3" placeholder="Pega el mensaje completo que genera Garmin Connect. Debe incluir el enlace al final."></textarea></label><button class="secondary-button full" id="importGarminButton" type="button">↗ Importar actividad</button><p id="garminKeyHint" class="hint"></p><p id="garminImportStatus" class="hint" aria-live="polite"></p></div>
+              <div id="dynamicFields"></div>
+              <div id="airtagInstructions" class="info-callout" hidden>En el iPhone abre <b>Buscar → Objetos → Ónix → AirTag perdido → Compartir ubicación del artículo</b> (la opción que aparece con «No»). Sigue los pasos de Apple, copia el enlace generado y pégalo arriba. Consulta allí su vencimiento e introdúcelo si lo deseas. El enlace es para localizar un artículo perdido: Apple puede dejar de compartirlo antes de 7 días, por ejemplo, cuando recuperas el AirTag. OnyxApp solo abre el enlace; no recibe la ubicación directamente. «Agregar persona» es una función distinta.</div>
+              <div id="attachmentWrap" hidden><label class="field"><span>Adjuntos <small>fotos o PDF, hasta 15 MB cada uno</small></span><input id="attachmentInput" type="file" accept="image/*,application/pdf" multiple></label><div id="selectedFiles" class="selected-files"></div></div>
+              <p class="form-error" id="recordError" aria-live="polite"></p><button class="primary-button full" type="submit">Guardar en el diario</button>
+            </form>
+          </section>
+          <section class="records-card"><div class="records-heading"><div><p class="eyebrow">HISTORIAL</p><h3 id="recordsTitle">Entradas</h3></div><span class="count-badge" id="recordCount">0</span></div><div id="recordsList" class="records-list"></div></section>
+        </div>
+      </section>
+      <section id="profileView" class="module-view" hidden>
+        <button class="back-button" data-back type="button">← Volver</button>
+        <div class="module-heading"><p class="eyebrow">TU PERRO</p><h2>Ficha de tu perro</h2><p>Datos clave para una emergencia. Se guardan en este dispositivo y funcionan sin conexión.</p></div>
+        <section id="profileCard" class="profile-card"></section>
+        <form id="profileForm" class="profile-form"></form>
+      </section>
+      <section id="reportView" class="module-view" hidden>
+        <div class="no-print">
+          <button class="back-button" data-back type="button">← Volver</button>
+          <div class="module-heading"><p class="eyebrow">CONSULTA</p><h2>Informe para el veterinario</h2><p>Elige el periodo y qué incluir. Luego imprímelo o guárdalo como PDF para llevarlo o enviarlo a la consulta.</p></div>
+          <form id="reportForm" class="report-form">
+            <div class="chip-row" role="group" aria-label="Periodo"><button type="button" class="chip" data-days="30">30 días</button><button type="button" class="chip" data-days="90">3 meses</button><button type="button" class="chip" data-days="180">6 meses</button><button type="button" class="chip" data-days="365">1 año</button></div>
+            <div class="report-dates"><label class="field"><span>Desde</span><input name="from" type="date"></label><label class="field"><span>Hasta</span><input name="to" type="date"></label></div>
+            <label class="field"><span>Motivo de la consulta <small>opcional, aparece al inicio del informe</small></span><textarea name="reason" rows="2" placeholder="Ej. Control anual; lleva dos días con menos apetito"></textarea></label>
+            <fieldset class="report-include"><legend>Incluir</legend>
+              <label><input type="checkbox" name="vitals" checked> Peso y signos vitales</label><label><input type="checkbox" name="prevention" checked> Vacunas y desparasitación</label><label><input type="checkbox" name="medicine" checked> Botiquín</label><label><input type="checkbox" name="food" checked> Alimentación</label><label><input type="checkbox" name="activity" checked> Actividad física</label><label><input type="checkbox" name="notes" checked> Observaciones</label>
+            </fieldset>
+            <button class="primary-button" id="printReport" type="button">Imprimir o guardar PDF</button>
+          </form>
+        </div>
+        <article id="reportContent" class="report-paper"></article>
+      </section>
+      <section id="settingsView" class="module-view" hidden>
+        <button class="back-button" data-back type="button">← Volver</button>
+        <div class="module-heading"><p class="eyebrow">CUENTA Y DATOS</p><h2>Ajustes</h2><p>Acceso fuera de casa, notificaciones, Garmin y respaldos.</p></div>
+        <div class="settings-stack">
+          <article class="settings-card"><div><p class="eyebrow">FUERA DE CASA</p><h2>Usar OnyxApp desde cualquier lugar</h2><p id="remoteStatus">Comprobando…</p></div>
+            <div id="remoteLinkWrap" class="remote-link" hidden><a id="remoteLink" href="#" target="_blank" rel="noopener"></a><button class="secondary-button" id="copyRemoteLink" type="button">Copiar enlace</button></div>
+            </article>
+          <article class="settings-card"><div><p class="eyebrow">NOTIFICACIONES</p><h2>Avisos en el iPhone</h2><p id="pushStatus">Comprobando…</p></div>
+            <div class="settings-actions"><button class="primary-button" id="pushEnable" type="button" hidden>Activar notificaciones</button><button class="secondary-button" id="pushTest" type="button" hidden>Enviar aviso de prueba</button><button class="secondary-button" id="pushDisable" type="button" hidden>Desactivar en este dispositivo</button></div>
+            <p class="hint">Avisa una semana antes, el día anterior y el mismo día de cada vacuna o desparasitación, y cuando una medicina está por vencer o se agota. Solo entre 8 a. m. y 9 p. m. El PC debe estar encendido con OnyxApp abierta.</p></article>
+          <article class="settings-card"><div><p class="eyebrow">GARMIN CONNECT</p><h2>Importación de paseos</h2><p id="garminSettingsStatus">La clave personal se guarda solo en el PC servidor.</p></div><form id="garminKeyForm" hidden><label class="field"><span>Personal API Key de Garmin</span><input id="garminKeyInput" type="password" autocomplete="off" placeholder="Pega la clave personal"></label><button class="primary-button" type="submit">Guardar clave en el PC</button><button class="secondary-button" type="button" id="garminCheckButton">Comprobar clave</button><p class="hint" id="garminKeyMessage" aria-live="polite"></p></form></article>
+          <article class="settings-card"><div><p class="eyebrow">RESPALDO</p><h2>Respaldo completo</h2><p>Exporta los registros y los adjuntos disponibles en este dispositivo. Los PDF de la biblioteca y la configuración se conservan aparte.</p></div>
+            <div class="settings-actions"><button class="primary-button" id="exportButton" type="button">Descargar respaldo completo</button><label class="secondary-button file-button">Restaurar desde un respaldo<input id="importInput" type="file" accept="application/json,.json" hidden></label></div>
+            <p class="hint" id="backupMessage" aria-live="polite"></p></article>
+        </div>
+      </section>
+    </section>
+    <footer class="app-footer">OnyxApp <span>·</span> privado y sincronizado en casa</footer>
+  </main>
+</div>
+<dialog id="documentViewer" class="document-viewer"><div class="viewer-header"><div><p class="eyebrow">DOCUMENTO DE TU PERRO</p><h2 id="viewerTitle">Vista del documento</h2></div><button id="closeViewer" class="secondary-button" type="button">Cerrar</button></div><div id="viewerContent" class="viewer-content"></div></dialog>
+<div class="toast" id="toast" role="status" aria-live="polite" hidden></div>
+</body>
+</html>
+
